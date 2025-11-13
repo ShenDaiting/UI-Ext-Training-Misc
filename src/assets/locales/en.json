@@ -1,0 +1,46 @@
+{
+  "misc": {
+    "counter": {
+      "label": "Misc Counter",
+      "title": "Misc counter service",
+      "description": "Misc counter service description ...",
+      "counterOdd": "Odd Counter",
+      "counterEven": "Even Counter"
+    },
+    "preference": {
+      "title": "Misc preference service",
+      "label": "Misc preference"
+    },
+    "weather": {
+      "title": "Misc weather service",
+      "label": "Misc Weather"
+    },
+    "binding": {
+      "title": "Misc binding service",
+      "label": "Misc Binding"
+    },
+    "welcome": {
+      "label": "Welcome Page",
+      "title": "Misc welcome Page",
+      "description": "This is the welcome page description."
+    },
+    "palette": {
+      "label": "My Palette"
+    },
+    "demo": {
+      "userName": "User Name",
+      "label": "Custom VIEW",
+      "description": "Description描述",
+      "title": "Counter",
+      "customNodeView": "Custom Node View"
+    },
+    "demoWidget": {
+      "title": "Demo Widget",
+      "description": "A simple demo widget for Dashboard."
+    },
+    "weatherWidget": {
+      "title": "Weather Widget",
+      "description": "A simple weather widget for Dashboard."
+    }
+  }
+}

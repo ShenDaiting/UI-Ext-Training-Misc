@@ -1,0 +1,9 @@
+{
+  "vendor": "Training",
+  "name": "Misc",
+  "profile": "UI",
+  "id": "ui-training-misc",
+  "architecture": "arm64",
+  "sysVersion": "0.0.0",
+  "description": "Misc things for training"
+}

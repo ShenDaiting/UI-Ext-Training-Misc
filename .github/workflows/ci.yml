@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [master]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20]
+    env:
+      GITHUB_TOKEN: $
+
+    steps:
+      - name: 📥 Checkout repo
+        uses: actions/checkout@v4
+        with:
+          token: $
+          submodules: recursive
+
+      - name: 🔑 Setup SSH
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: $
+
+      - name: 🛡️ Add GitHub to known_hosts
+        run: |
+          mkdir -p ~/.ssh
+          ssh-keyscan github.com >> ~/.ssh/known_hosts
+          chmod 644 ~/.ssh/known_hosts
+      - name: 📦 Install pnpm
+        uses: pnpm/action-setup@v4
+        with:
+          version: 9.5.0
+
+      - name: 🟢 Use Node.js $
+        uses: actions/setup-node@v4
+        with:
+          node-version: $
+          cache: 'pnpm'
+
+      - name: 🔐 Configure Git for private deps
+        run: |
+          git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/".insteadOf "ssh://git@github.com/"
+          git config --global url."https://x-access-token:${GITHUB_TOKEN}@github.com/".insteadOf "git@github.com:"
+      - name: 📥 Install dependencies
+        run: pnpm install
+
+      - name: 🧹 Lint code
+        run: pnpm lint
+
+      - name: ✨ Format code
+        run: pnpm format
+
+      - name: 🔎 Typecheck
+        run: pnpm typecheck

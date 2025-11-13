@@ -1,0 +1,13 @@
+{
+  "extends": "@pjnube/tsconfig/react-package.json",
+  "compilerOptions": {
+    "tsBuildInfoFile": "node_modules/.cache/tsbuildinfo.json",
+    "baseUrl": ".",
+    "paths": {
+      "@misc/*": ["./src/*"]
+    },
+    "module": "esnext"
+  },
+  "include": ["src"],
+  "exclude": ["node_modules"]
+}
